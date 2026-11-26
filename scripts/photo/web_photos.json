@@ -1,0 +1,85 @@
+{
+  "_note": "Photos shown on each story card. src is relative to the fine-tuned folder (TSWCMap/edited/微調, graded one by one with scripts/photo/grade_fine.jsx). blur = soft round blurs over faces: [x, y, r] as fractions of the image width/height (r of the width). Only scenery or people seen from behind are used; never minors' faces.",
+  "root": "/Users/xioshon/Desktop/TSWCMap/edited/微調",
+  "places": {
+    "dragon-park": [
+      {
+        "src": "龍園/IMG_9470.jpg",
+        "alt": "龍園池塘同白天鵝雕像"
+      },
+      {
+        "src": "龍園/IMG_9483.jpg",
+        "alt": "門口浮雕龍柱"
+      },
+      {
+        "src": "龍園/IMG_9494.jpg",
+        "alt": "古色古香嘅亭子"
+      },
+      {
+        "src": "龍園/IMG_9479.jpg",
+        "alt": "紅色亭子"
+      },
+      {
+        "src": "龍園/IMG_9472.jpg",
+        "alt": "池入面嘅錦鯉"
+      }
+    ],
+    "tsw-park": [
+      {
+        "src": "天水圍公園/IMG_9499.jpg",
+        "alt": "中秋兔仔燈飾"
+      },
+      {
+        "src": "天水圍公園/IMG_9495.jpg",
+        "alt": "大道上嘅節日燈飾"
+      }
+    ],
+    "two-dish-rice": [
+      {
+        "src": "天瑞街市/IMG_9501.jpg",
+        "alt": "岱民天瑞店門口排隊買兩餸飯",
+        "blur": [
+          [
+            0.55,
+            0.553,
+            0.034
+          ],
+          [
+            0.333,
+            0.483,
+            0.032
+          ],
+          [
+            0.025,
+            0.427,
+            0.032
+          ],
+          [
+            0.172,
+            0.385,
+            0.03
+          ],
+          [
+            0.958,
+            0.528,
+            0.03
+          ]
+        ]
+      },
+      {
+        "src": "天瑞街市-燈口/IMG_9503.jpg",
+        "alt": "燈口綠燈映喺路面"
+      }
+    ],
+    "smelly-river": [
+      {
+        "src": "天水圍醫院迴旋處附近&臭河旁/IMG_9514.jpg",
+        "alt": "沿河散步嘅街坊"
+      },
+      {
+        "src": "臭河/IMG_9517.jpg",
+        "alt": "街燈倒影喺河面"
+      }
+    ]
+  }
+}

@@ -13,7 +13,8 @@
     "人",
     "地標",
     "動物",
-    "特別"
+    "特別",
+    "待改善"
   ],
   "places": [
     {
@@ -28,8 +29,45 @@
         "動物"
       ],
       "stars": 5,
-      "text": "一行入月洞門，成個世界即刻靜晒。錦鯉喺燈籠下面游嚟游去，池邊仲有隻白天鵝雕像；記得望吓石柱上面嗰條盤住嘅龍。（示範文字，待組員補充）",
-      "sound": "sounds/dragon-park.m4a"
+      "text": "飯後，不少老人家會在龍園散步和打太極，享受悠閒時光。園內有錦鯉游來游去，門口有精美的浮雕龍柱，四周亦有古色古香的裝飾。大家可以坐在亭子休息，欣賞茂密的花草和優美景色，感受放鬆及心曠神怡的感覺。",
+      "sound": "sounds/dragon-park.m4a",
+      "photos": [
+        {
+          "src": "photos/dragon-park/img_9470.jpg",
+          "thumb": "photos/dragon-park/img_9470_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "龍園池塘同白天鵝雕像"
+        },
+        {
+          "src": "photos/dragon-park/img_9483.jpg",
+          "thumb": "photos/dragon-park/img_9483_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "門口浮雕龍柱"
+        },
+        {
+          "src": "photos/dragon-park/img_9494.jpg",
+          "thumb": "photos/dragon-park/img_9494_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "古色古香嘅亭子"
+        },
+        {
+          "src": "photos/dragon-park/img_9479.jpg",
+          "thumb": "photos/dragon-park/img_9479_s.jpg",
+          "w": 1066,
+          "h": 1600,
+          "alt": "紅色亭子"
+        },
+        {
+          "src": "photos/dragon-park/img_9472.jpg",
+          "thumb": "photos/dragon-park/img_9472_s.jpg",
+          "w": 1600,
+          "h": 960,
+          "alt": "池入面嘅錦鯉"
+        }
+      ]
     },
     {
       "id": "tsw-park",
@@ -43,13 +81,29 @@
         "人"
       ],
       "stars": 4,
-      "text": "夜晚嘅公園一啲都唔靜：細路喺度盪韆鞦，大榕樹下面嘅紅色涼亭坐滿街坊。公園入面有二十幾棵八重櫻，每年大約二月開到成片粉紅色。（示範文字，待組員補充）",
-      "sound": "sounds/tsw-park.m4a"
+      "text": "此地規模宏大、裝飾華麗。大道沿途有噴水池、階梯與藝術雕塑，適合散步。燈光會隨中秋、萬聖節等不同節日變換氛圍。",
+      "sound": "sounds/tsw-park.m4a",
+      "photos": [
+        {
+          "src": "photos/tsw-park/img_9499.jpg",
+          "thumb": "photos/tsw-park/img_9499_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "中秋兔仔燈飾"
+        },
+        {
+          "src": "photos/tsw-park/img_9495.jpg",
+          "thumb": "photos/tsw-park/img_9495_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "大道上嘅節日燈飾"
+        }
+      ]
     },
     {
       "id": "two-dish-rice",
-      "name": "兩餸飯",
-      "area": "天瑞邨 · 岱民天瑞店",
+      "name": "天瑞邨",
+      "area": "天瑞路 · 岱民天瑞店兩餸飯",
       "lat": 22.4565,
       "lon": 113.9988,
       "sticker": "stickers/simple/two_dish_rice.webp",
@@ -58,8 +112,24 @@
         "人"
       ],
       "stars": 4,
-      "text": "夜晚八點，舖頭門口已經排咗一條人龍，大多數係收工嘅叔叔伯伯。燈箱寫住「兩餸飯 28 元」，原條倉魚 30 蚊，白飯唔收錢——係街坊最實際嘅一餐。（示範文字，待組員補充）",
-      "sound": "sounds/two-dish-rice.m4a"
+      "text": "天瑞邨富人情味，街邊小店十點後仍活躍。周邊單車徑適合騎車散步。夜晚可見居民排隊買兩餸飯，沿途還能買小吃。",
+      "sound": "sounds/two-dish-rice.m4a",
+      "photos": [
+        {
+          "src": "photos/two-dish-rice/img_9501.jpg",
+          "thumb": "photos/two-dish-rice/img_9501_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "岱民天瑞店門口排隊買兩餸飯"
+        },
+        {
+          "src": "photos/two-dish-rice/img_9503.jpg",
+          "thumb": "photos/two-dish-rice/img_9503_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "燈口綠燈映喺路面"
+        }
+      ]
     },
     {
       "id": "smelly-river",
@@ -73,8 +143,24 @@
         "人"
       ],
       "stars": 3,
-      "text": "大家都叫佢「臭河」，正名係天水圍明渠，大約 2.7 公里長，分隔天水圍同流浮山嗰邊。夜晚沿住河邊行其實幾舒服：有拖住手散步嘅公公婆婆、放學傾偈嘅學生，河邊仲有單車徑。（示範文字，待組員補充）",
-      "sound": "sounds/smelly-river.m4a"
+      "text": "這裡空間寬敞，非常適合一家人來放鬆身心。無論是散步、跑步、踩單車，還是帶寵物來走走，都能讓人放慢腳步，好好享受悠閒時光。",
+      "sound": "sounds/smelly-river.m4a",
+      "photos": [
+        {
+          "src": "photos/smelly-river/img_9514.jpg",
+          "thumb": "photos/smelly-river/img_9514_s.jpg",
+          "w": 1600,
+          "h": 1066,
+          "alt": "沿河散步嘅街坊"
+        },
+        {
+          "src": "photos/smelly-river/img_9517.jpg",
+          "thumb": "photos/smelly-river/img_9517_s.jpg",
+          "w": 1066,
+          "h": 1600,
+          "alt": "街燈倒影喺河面"
+        }
+      ]
     },
     {
       "id": "wetland",
@@ -190,6 +276,33 @@
       "text": "天水圍起樓之前，呢一帶係魚塘、稻田同村落。新市鎮高樓旁邊，仲保留住呢間鄉村古廟，一新一舊就隔住條河。（示範文字，待組員補充）",
       "sticker": "stickers/simple/yeung_hau_temple.webp",
       "sound": "sounds/yeung-hau-temple.m4a"
+    },
+    {
+      "id": "elchk-youth-centre",
+      "name": "信義會中心",
+      "area": "天耀邨耀華樓地下",
+      "lat": 22.4522,
+      "lon": 114.0054,
+      "tags": [
+        "人"
+      ],
+      "stars": 5,
+      "placeholder": true,
+      "text": "基督教香港信義會天水圍青少年綜合服務中心，位於天耀邨耀華樓地下，主要服務天耀邨、天慈邨及附近一帶的兒童、青少年和家庭。中心前身於 1993 年成立，1995 年起成為青少年綜合服務中心。（示範文字，待組員補充）"
+    },
+    {
+      "id": "tin-shui-rd-smoking",
+      "name": "天瑞路吸煙位",
+      "area": "天瑞路燈口附近 · 位置待確認",
+      "lat": 22.4587,
+      "lon": 113.9978,
+      "tags": [
+        "待改善"
+      ],
+      "stars": 0,
+      "placeholder": true,
+      "improve": true,
+      "text": "我們夜遊時留意到的待改善地方。（示範文字，待組員補充：這裡出現了甚麼問題、對街坊有甚麼影響，以及你們建議怎樣改善。）"
     }
   ]
 }

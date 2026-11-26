@@ -703,14 +703,92 @@
     const off = { backgroundColor: "rgba(0,0,0,0)", borderColor: "rgba(0,0,0,0)", boxShadow: "none" };
     return onFirst ? [on, off] : [off, on];
   }
+  // ---------- the team's night-walk photos: a strip of prints on the card, tap for the full view ----------
+  const photosBox = $("card-photos"), strip = photosBox.querySelector(".strip");
+  const pv = $("photo-view"), pvImg = $("pv-img");
+  let pvList = [], pvIndex = 0, pvFrom = null;
+  function fillPhotos(p) {
+    const list = p.photos || [];
+    photosBox.hidden = !list.length;
+    strip.scrollLeft = 0;
+    strip.replaceChildren(...list.map((ph, i) => {
+      const b = Object.assign(document.createElement("button"), { className: "ph" });
+      b.setAttribute("aria-label", `睇大相：${ph.alt || p.name}`);
+      b.style.setProperty("--ar", (ph.w / ph.h).toFixed(3));
+      const img = Object.assign(document.createElement("img"), { src: ph.thumb, alt: ph.alt || "", draggable: false, decoding: "async" });
+      b.append(img);
+      b.onclick = () => openPhoto(list, i, b);
+      return b;
+    }));
+  }
+  function showPhoto(i, dir = 0) {
+    pvIndex = i;
+    const ph = pvList[i];
+    pvImg.src = ph.thumb; // the small print is already loaded: show it at once, swap in the big one
+    pvImg.width = ph.w; pvImg.height = ph.h;
+    const big = new Image(); big.src = ph.src;
+    big.decode().then(() => { if (pvList[pvIndex] === ph) pvImg.src = ph.src; }).catch(() => {});
+    pvImg.alt = ph.alt || "";
+    $("pv-cap").textContent = ph.alt || "";
+    $("pv-count").textContent = `${i + 1} / ${pvList.length}`;
+    $("pv-prev").disabled = i <= 0;
+    $("pv-next").disabled = i >= pvList.length - 1;
+    if (dir && !calm()) pv.querySelector(".pv-frame").animate([{ opacity: 0, translate: `${dir * 30}px 0` }, { opacity: 1, translate: "0 0" }], { duration: 240, easing: EASE_OUT });
+    const n = pvList[i + 1]; if (n) new Image().src = n.src;
+  }
+  function openPhoto(list, i, from) {
+    pvList = list; pvFrom = from;
+    play("pop");
+    pv.hidden = false;
+    showPhoto(i);
+    if (!calm()) {
+      const a = from.getBoundingClientRect(), frame = pv.querySelector(".pv-frame"), b = frame.getBoundingClientRect();
+      const s = Math.max(.1, a.width / b.width);
+      frame.animate([{ transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${s}) rotate(-3deg)` }, { transform: "none" }],
+        { duration: 340, easing: "cubic-bezier(.25,.85,.3,1)" });
+      pv.querySelector(".pv-backdrop").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+    }
+    $("pv-close").focus({ preventScroll: true });
+  }
+  function closePhoto() {
+    if (pv.hidden) return;
+    play("soft");
+    const done = () => { pv.hidden = true; pvFrom && pvFrom.focus({ preventScroll: true }); };
+    if (calm()) return done();
+    pv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-in" }).finished.then(done, done);
+  }
+  $("pv-close").onclick = closePhoto;
+  pv.querySelector(".pv-backdrop").onclick = closePhoto;
+  $("pv-prev").onclick = () => { if (pvIndex > 0) { play("soft"); showPhoto(pvIndex - 1, -1); } };
+  $("pv-next").onclick = () => { if (pvIndex < pvList.length - 1) { play("soft"); showPhoto(pvIndex + 1, 1); } };
+  addEventListener("keydown", (e) => {
+    if (pv.hidden) return;
+    if (e.key === "Escape") closePhoto();
+    if (e.key === "ArrowLeft") $("pv-prev").click();
+    if (e.key === "ArrowRight") $("pv-next").click();
+  });
+  { // swipe between photos
+    let sx = null;
+    const frame = pv.querySelector(".pv-frame");
+    frame.addEventListener("pointerdown", (e) => { if (e.isPrimary) sx = e.clientX; });
+    frame.addEventListener("pointerup", (e) => {
+      if (sx == null) return;
+      const dx = e.clientX - sx; sx = null;
+      if (dx < -50) $("pv-next").click(); else if (dx > 50) $("pv-prev").click();
+    });
+    frame.addEventListener("pointercancel", () => (sx = null));
+  }
+
   function fill(p) {
     sticker.src = p.sticker || BLANK;
     art.classList.toggle("pending", !p.sticker);
     $("card-title").textContent = p.name;
     $("card-area").textContent = p.area || "";
-    $("card-stars").textContent = "★".repeat(p.stars || 0) + "☆".repeat(5 - (p.stars || 0));
+    $("card-stars").textContent = p.improve ? "" : "★".repeat(p.stars || 0) + "☆".repeat(5 - (p.stars || 0));
+    $("card-stars").hidden = !!p.improve;
     $("card-tags").replaceChildren(...(p.tags || []).map((t) => Object.assign(document.createElement("li"), { textContent: t })));
     $("card-text").textContent = p.text || "";
+    fillPhotos(p);
     soundBtn2(p);
     const i = real.indexOf(p);
     $("card-prev").disabled = i <= 0;
@@ -931,7 +1009,7 @@
   }
   // Swipe the card sideways to flip to the previous / next place (follows the finger, springs back).
   let swipe = null, swallowClick = false;
-  card.addEventListener("pointerdown", (e) => { if (!busy && e.isPrimary) swipe = { x: e.clientX, y: e.clientY, dx: 0, on: false }; });
+  card.addEventListener("pointerdown", (e) => { if (!busy && e.isPrimary && !e.target.closest("#card-photos")) swipe = { x: e.clientX, y: e.clientY, dx: 0, on: false }; });
   card.addEventListener("pointermove", (e) => {
     if (!swipe || !e.isPrimary) return;
     const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
@@ -959,9 +1037,9 @@
   $("card-close").onclick = closeCard;
   $("card-prev").onclick = () => { const i = real.indexOf(current); if (i > 0) switchTo(real[i - 1], -1); };
   $("card-next").onclick = () => { const i = real.indexOf(current); if (i < real.length - 1) switchTo(real[i + 1], 1); };
-  layer.addEventListener("click", (e) => { if (e.target === layer || e.target === backdrop) closeCard(); });
+  layer.addEventListener("click", (e) => { if (!pv.hidden) return; if (e.target === layer || e.target === backdrop) closeCard(); });
   addEventListener("keydown", (e) => {
-    if (layer.hidden) return;
+    if (layer.hidden || !pv.hidden) return;
     if (e.key === "Escape") closeCard();
     if (e.key === "ArrowLeft") $("card-prev").click();
     if (e.key === "ArrowRight") $("card-next").click();

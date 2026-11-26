@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<title>夜遊「圍」園 · 實體版地圖（A2）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A2 landscape poster. Everything is in mm so it prints at the same proportions on any A-size paper
+   ("fit to page" on A3 keeps the layout). The map itself is the site's vector SVG. */
+@page { size: 594mm 420mm; margin: 0; }
+:root { --paper: #F4EADA; --card: #FBF6EC; --ink: #3B2A20; --soft: rgba(59, 42, 32, .62); --red: #D9473A; --accent: #E98B3A; --memo: #E8584A; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9d0c2; }
+body { font-family: "LXGW WenKai TC", "Kaiti TC", serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { position: relative; width: 594mm; height: 420mm; margin: 0 auto; background: var(--paper); overflow: hidden; }
+@media screen { body { padding: 10mm 0; } .sheet { box-shadow: 0 4mm 12mm rgba(0, 0, 0, .25); } }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(59, 42, 32, .07) .25mm, transparent .3mm); background-size: 2.6mm 2.6mm; }
+
+/* ---------- map ---------- */
+.map { position: absolute; left: 10mm; top: 7mm; width: 296mm; height: 406.5mm; border: .6mm solid var(--ink); border-radius: 2mm;
+  overflow: hidden; background: var(--paper); box-shadow: 1.5mm 2mm 0 rgba(59, 42, 32, .22); }
+.map > img.base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map svg.over { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.walk-glow { fill: none; stroke: rgba(233, 139, 58, .22); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+.walk-line { fill: none; stroke: #D9732E; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 11; }
+.walk-tunnel { fill: none; stroke: #D9732E; stroke-width: 3; stroke-dasharray: 10 9; opacity: .6; }
+.memo { position: absolute; translate: -50% -100%; background: var(--memo); color: #FFF8EE; font-size: 3mm; line-height: 1.1;
+  padding: .8mm 1.6mm; border-radius: .6mm; white-space: nowrap; box-shadow: .4mm .6mm 0 rgba(59, 42, 32, .3); rotate: -3deg; }
+.memo::after { content: ""; position: absolute; left: 50%; bottom: -1.2mm; width: .6mm; height: 1.4mm; background: var(--memo); translate: -50% 0; }
+.memo.start { background: var(--accent); translate: 12% -50%; }
+.memo.start::after { left: -1.2mm; bottom: 50%; width: 1.6mm; height: .6mm; translate: 0 50%; background: var(--accent); }
+.place .q ~ .num { left: 3.5mm; top: -16.5mm; }
+.stop { position: absolute; width: 3.2mm; height: 3.2mm; translate: -50% -50%; border-radius: 50%; background: var(--memo); border: .5mm solid #FFF8EE; box-shadow: .3mm .4mm 0 rgba(59, 42, 32, .3); }
+.place { position: absolute; width: 0; height: 0; }
+.place img { position: absolute; width: 19mm; height: 19mm; left: -9.5mm; top: -18mm; object-fit: contain;
+  filter: drop-shadow(.4mm .8mm .4mm rgba(59, 42, 32, .3)); }
+.place .q { position: absolute; width: 13mm; height: 13mm; left: -6.5mm; top: -14mm; border: .5mm dashed var(--ink); border-radius: 50%;
+  background: var(--card); display: grid; place-items: center; font: 700 6mm var(--f, inherit); }
+.place .num { position: absolute; left: 5mm; top: -19mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--ink); color: var(--card);
+  display: grid; place-items: center; font: 700 3.4mm/1 "LXGW WenKai TC", serif; border: .4mm solid var(--card); }
+.place .lab { position: absolute; left: 0; top: .6mm; translate: -50% 0; background: var(--card); border: .3mm solid var(--ink); border-radius: .8mm;
+  padding: .2mm 1.4mm; font-size: 3.2mm; white-space: nowrap; }
+.place.improve .q { border-color: var(--red); color: var(--red); }
+.place.improve .num { background: var(--red); }
+.compass { position: absolute; right: 6mm; top: 6mm; width: 14mm; text-align: center; font: 700 4mm/1 inherit; }
+.scale { position: absolute; left: 6mm; bottom: 6mm; font-size: 3mm; }
+.scale i { display: block; height: 1.4mm; border: .35mm solid var(--ink); border-top: 0; margin-top: .6mm; }
+.osm { position: absolute; right: 4mm; bottom: 3mm; font-size: 2.4mm; color: var(--soft); }
+
+/* ---------- right column ---------- */
+.side { position: absolute; left: 318mm; top: 7mm; width: 266mm; height: 406.5mm; }
+header { position: relative; height: 50mm; }
+.title { position: absolute; left: 0; top: 2mm; background: var(--card); border: .6mm solid var(--ink); border-radius: 2mm; padding: 4mm 7mm 3.4mm;
+  box-shadow: 1.2mm 1.8mm 0 rgba(59, 42, 32, .22); rotate: -1.5deg; }
+.title h1 { margin: 0; font-size: 15mm; letter-spacing: 1.2mm; line-height: 1; }
+.title p { margin: 2mm 0 0; font-size: 4.6mm; color: var(--red); }
+.tape { position: absolute; width: 26mm; height: 6.5mm; background: repeating-linear-gradient(45deg, #EFC9B4 0 3mm, #F7DFD2 3mm 6mm); opacity: .9; }
+.title .tape { left: -7mm; top: -2.5mm; rotate: -20deg; }
+.intro { position: absolute; left: 140mm; top: 6mm; width: 70mm; font-size: 3.7mm; line-height: 1.65; }
+.qr { position: absolute; right: 0; top: 2mm; width: 44mm; text-align: center; background: var(--card); border: .5mm solid var(--ink); border-radius: 2mm;
+  padding: 2.4mm 2.4mm 1.8mm; rotate: 2deg; box-shadow: 1mm 1.5mm 0 rgba(59, 42, 32, .2); }
+.qr svg { display: block; width: 100%; height: auto; }
+.qr p { margin: 1mm 0 0; font-size: 2.9mm; line-height: 1.3; }
+.qr .tape { right: -6mm; top: -3mm; rotate: 25deg; width: 18mm; height: 5mm; }
+
+.cards { position: absolute; left: 0; top: 56mm; width: 266mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 7mm; }
+.card { position: relative; background: var(--card); border: .5mm solid var(--ink); border-radius: 2mm; padding: 3.6mm 4.4mm 4mm 4.4mm;
+  height: 88mm; box-shadow: 1mm 1.4mm 0 rgba(59, 42, 32, .2); display: grid; grid-template-columns: 1fr 50mm; gap: 3.6mm; overflow: hidden; }
+.card:nth-child(odd) { rotate: -.6deg; } .card:nth-child(even) { rotate: .5deg; }
+.card.noph { grid-template-columns: 1fr; }
+.card h3 { margin: 0; font-size: 6mm; display: flex; align-items: center; gap: 2mm; }
+.card h3 b { flex: none; width: 7mm; height: 7mm; border-radius: 50%; background: var(--ink); color: var(--card); display: grid; place-items: center; font-size: 4mm; }
+.card .area { margin: .6mm 0 0 9mm; font-size: 3.2mm; color: var(--soft); }
+.card .meta { margin: 1.4mm 0 0 9mm; font-size: 3.2mm; display: flex; gap: 1.6mm; align-items: center; }
+.card .meta .stars { color: var(--accent); letter-spacing: .4mm; }
+.card .meta span.t { border: .3mm solid var(--ink); border-radius: 9mm; padding: 0 1.8mm; }
+.card .txt { margin: 2.4mm 0 0; font-size: 3.55mm; line-height: 1.62; text-align: justify; }
+.card.improve { border-color: var(--red); border-style: dashed; }
+.card.improve h3 b { background: var(--red); }
+.card.improve .meta span.t { border-color: var(--red); color: var(--red); }
+.prints { position: relative; }
+.prints figure { position: absolute; margin: 0; padding: 1.2mm 1.2mm 3.6mm; background: #FFFDF8; border: .3mm solid var(--ink); box-shadow: .6mm .9mm 0 rgba(59, 42, 32, .22); }
+.prints img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prints figure:nth-child(1) { left: 0; top: 0; width: 46mm; height: 35mm; rotate: 2deg; z-index: 2; }
+.prints figure:nth-child(2) { left: 3mm; top: 38mm; width: 46mm; height: 35mm; rotate: -3deg; z-index: 1; }
+.prints .sticker { position: absolute; right: -2mm; bottom: -3mm; width: 22mm; height: 22mm; object-fit: contain; z-index: 3; filter: drop-shadow(.3mm .6mm .3mm rgba(59,42,32,.3)); }
+.pending { display: grid; place-items: center; height: 100%; border: .5mm dashed var(--soft); border-radius: 2mm; color: var(--soft); font-size: 3.4mm; text-align: center; padding: 3mm; }
+
+.foot { position: absolute; left: 0; bottom: 0; width: 266mm; height: 50mm; display: grid; grid-template-columns: 1fr 78mm; gap: 7mm; }
+.more { background: var(--card); border: .5mm solid var(--ink); border-radius: 2mm; padding: 3mm 4mm; }
+.more h4, .legend h4 { margin: 0 0 1.6mm; font-size: 4.2mm; }
+.more ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 6mm; font-size: 3.3mm; line-height: 1.55; }
+.more li b { display: inline-grid; place-items: center; width: 5mm; height: 5mm; border-radius: 50%; background: var(--ink); color: var(--card); font-size: 2.8mm; margin-right: 1.4mm; }
+.more li span { color: var(--soft); font-size: 2.9mm; }
+.legend { background: var(--card); border: .5mm solid var(--ink); border-radius: 2mm; padding: 3mm 4mm; font-size: 3.2mm; line-height: 1.5; }
+.legend div { display: flex; align-items: center; gap: 2mm; margin: .7mm 0; }
+.legend .sw { flex: none; width: 10mm; height: 4mm; display: grid; place-items: center; }
+.legend .credit { margin-top: 1.4mm; font-size: 2.4mm; color: var(--soft); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <div class="grain"></div>
+  <section class="map" id="map">
+    <img class="base" src="../img/map.svg" alt="">
+    <svg class="over" id="over" viewBox="0 0 1800 2472" preserveAspectRatio="none"></svg>
+    <div class="compass">↑<br>北</div>
+    <div class="scale" id="scale"></div>
+    <div class="osm">地圖資料 © OpenStreetMap contributors（ODbL）</div>
+  </section>
+  <section class="side">
+    <header>
+      <div class="title"><span class="tape"></span><h1>夜遊「圍」園</h1><p>天水圍社區地圖 · 2026.11.06 夜遊</p></div>
+      <p class="intro">我哋一班青年喺一個晚上行咗一圈天水圍。<b style="color:#D9732E">橙色虛線</b>係我哋行過嘅路，紅色便條係停低觀察嘅地方；貼紙係我哋想你認識嘅天水圍。</p>
+      <div class="qr"><span class="tape"></span><div id="qr"></div><p>掃一掃，打開互動地圖<br>撳貼紙睇故事、聽聲效</p></div>
+    </header>
+    <div class="cards" id="cards"></div>
+    <div class="foot">
+      <div class="more"><h4>地圖上仲有…</h4><ol id="more"></ol></div>
+      <div class="legend">
+        <h4>圖例</h4>
+        <div><span class="sw"><svg viewBox="0 0 40 10" width="10mm"><path d="M2 5H38" stroke="#D9732E" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/></svg></span>我哋嘅夜遊路線（約 <span id="km"></span> 公里）</div>
+        <div><span class="sw"><span class="stop" style="position:static;translate:0;display:inline-block"></span></span>途中停低觀察嘅地方</div>
+        <div><span class="sw"><b style="display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:#3B2A20;color:#FBF6EC;font-size:2.8mm">1</b></span>地點編號（對照右邊故事卡）</div>
+        <div><span class="sw"><b style="display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:#D9473A;color:#FBF6EC;font-size:2.8mm">!</b></span>待改善嘅地方</div>
+        <p class="credit">貼紙由 AI（Gemini）按文字描述生成，並非真實寫照。相片由組員拍攝，途人面部已模糊處理。</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="qr.js"></script>
+<script>
+(async () => {
+  const SITE = "https://xioshon.github.io/TSW-Community-Map/";
+  const [{ map, places }, walk] = await Promise.all([fetch("../data/places.json").then((r) => r.json()), fetch("../data/walk.json").then((r) => r.json())]);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, html) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, html != null ? { innerHTML: html } : {});
+  const project = (lat, lon) => [(lon - map.west) * map.kx * map.scale, (map.north - lat) * map.scale];
+  const pct = (x, y) => [x / map.width * 100, y / map.height * 100];
+
+  // numbering: the places the team wrote about (and the two new ones) first, then everything else
+  const featured = ["dragon-park", "tsw-park", "two-dish-rice", "smelly-river", "elchk-youth-centre", "tin-shui-rd-smoking"];
+  const order = [...featured.map((id) => places.find((p) => p.id === id)).filter(Boolean), ...places.filter((p) => !featured.includes(p.id))];
+  const num = (p) => (p.improve ? "!" : order.indexOf(p) + 1);
+
+  // walk route + memo stops
+  const over = $("over");
+  const path = (pts) => "M" + pts.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L");
+  walk.legs.forEach((l) => {
+    const d = path(l.pts);
+    if (l.tunnel) over.insertAdjacentHTML("beforeend", `<path class="walk-tunnel" d="${d}"/>`);
+    else over.insertAdjacentHTML("beforeend", `<path class="walk-glow" d="${d}"/><path class="walk-line" d="${d}"/>`);
+  });
+  $("km").textContent = walk.km.toFixed(1);
+  const mapEl = $("map");
+  const placeAt = new Set(order.map((p) => p.name));
+  walk.stops.forEach((s, i) => {
+    if (placeAt.has(s.name) || /天瑞街市/.test(s.name)) return; // the sticker already marks it
+    // only the start and the tunnel exit get a written note; the rest are small red stops
+    const named = i === 0 || /隧道/.test(s.name);
+    const [x, y] = pct(s.x, s.y), m = el("span", named ? "memo" + (i === 0 ? " start" : "") : "stop", named ? s.name.replace("（出發）", " 出發") : "");
+    if (!named) m.title = s.name;
+    m.style.left = x + "%"; m.style.top = y + "%";
+    mapEl.append(m);
+  });
+
+  // stickers
+  order.forEach((p) => {
+    const [px, py] = project(p.lat, p.lon), [x, y] = pct(px, py);
+    const d = el("div", "place" + (p.improve ? " improve" : ""));
+    d.style.left = x + "%"; d.style.top = y + "%";
+    d.innerHTML = (p.sticker ? `<img src="../${p.sticker}" alt="">` : `<span class="q">${p.improve ? "!" : "?"}</span>`)
+      + `<span class="num">${num(p)}</span><span class="lab">${p.name}</span>`;
+    mapEl.append(d);
+  });
+
+  // scale bar: 500 m
+  const m500 = 500 / 111320 * map.scale / map.width * 296; // mm on paper
+  $("scale").innerHTML = `500 米<i style="width:${m500.toFixed(1)}mm"></i>`;
+
+  // story cards
+  const cards = $("cards");
+  order.slice(0, 6).forEach((p) => {
+    const ph = (p.photos || []).slice(0, 2);
+    const c = el("article", "card" + (p.improve ? " improve" : ""));
+    const stars = p.improve ? "" : `<span class="stars">${"★".repeat(p.stars || 0)}${"☆".repeat(5 - (p.stars || 0))}</span>`;
+    const text = (p.text || "").replace(/（示範文字[^）]*）/g, "").trim() || "內容待組員補充。";
+    c.innerHTML = `<div><h3><b>${num(p)}</b>${p.name}</h3><p class="area">${p.area || ""}</p>
+      <p class="meta">${stars}${(p.tags || []).map((t) => `<span class="t">${t}</span>`).join("")}</p>
+      <p class="txt">${text}</p></div>`;
+    const right = el("div", "prints");
+    if (ph.length) ph.forEach((f) => right.append(el("figure", null, `<img src="../${f.thumb}" alt="">`)));
+    else right.append(el("div", "pending", p.improve ? "請組員補充：<br>問題相片同改善建議" : "相片待補充"));
+    if (p.sticker && ph.length) right.append(Object.assign(el("img", "sticker"), { src: "../" + p.sticker, alt: "" }));
+    c.append(right);
+    cards.append(c);
+  });
+  // everything else, as a numbered list
+  order.slice(6).forEach((p) => $("more").append(el("li", null, `<b>${num(p)}</b>${p.name} <span>${(p.area || "").split(" · ")[0]}</span>`)));
+
+  $("qr").innerHTML = qr.svg(SITE);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))));
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>
