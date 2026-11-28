@@ -194,7 +194,7 @@ header { position: relative; height: 50mm; }
       <p class="txt">${text}</p></div>`;
     const right = el("div", "prints");
     if (ph.length) ph.forEach((f) => right.append(el("figure", null, `<img src="../${f.thumb}" alt="">`)));
-    else right.append(el("div", "pending", p.improve ? "請組員補充：<br>問題相片同改善建議" : "相片待補充"));
+    else right.append(el("div", "pending", "相片待補充"));
     if (p.sticker && ph.length) right.append(Object.assign(el("img", "sticker"), { src: "../" + p.sticker, alt: "" }));
     c.append(right);
     cards.append(c);
