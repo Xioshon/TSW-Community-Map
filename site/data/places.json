@@ -283,11 +283,11 @@
       "area": "天耀邨耀華樓地下",
       "lat": 22.4522,
       "lon": 114.0054,
+      "sticker": "stickers/simple/elchk_youth_centre.webp",
       "tags": [
         "人"
       ],
       "stars": 5,
-      "placeholder": true,
       "text": "基督教香港信義會天水圍青少年綜合服務中心，位於天耀邨耀華樓地下，主要服務天耀邨、天慈邨及附近一帶的兒童、青少年和家庭。中心前身於 1993 年成立，1995 年起成為青少年綜合服務中心。"
     },
     {
@@ -296,11 +296,11 @@
       "area": "天瑞路路邊",
       "lat": 22.4587,
       "lon": 113.9978,
+      "sticker": "stickers/simple/smoking_spot.webp",
       "tags": [
         "待改善"
       ],
       "stars": 0,
-      "placeholder": true,
       "improve": true,
       "text": "我們看見不少人在天瑞路路邊吸煙，經過的行人難免吸到二手煙。因此希望能在附近增設吸煙區，讓行人經過時無需再忍受二手煙。"
     }
