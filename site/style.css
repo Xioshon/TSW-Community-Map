@@ -121,6 +121,11 @@ button:focus-visible { outline: 2.5px dashed var(--accent); outline-offset: 3px;
 
 .marker.peeled .sticker { visibility: hidden; }
 
+.marker.nudged button, .marker.nudged .label { translate: var(--nx) var(--ny); }
+.marker .leader {
+  position: absolute; left: 0; top: -1px; height: 2px; transform-origin: 0 50%;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 7px); opacity: .7;
+}
 .marker .pin {
   position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%;
   background: var(--red); border: 3px solid var(--ink);
@@ -260,6 +265,7 @@ button:focus-visible { outline: 2.5px dashed var(--accent); outline-offset: 3px;
 .card-actions > button:not(#card-sound) { width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; }
 .card-actions > button:disabled { opacity: .25; cursor: default; box-shadow: none; }
 #card-sound { border-radius: 999px; padding: 6px 16px; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; min-width: 112px; justify-content: center; }
+#card-sound[hidden] { display: none; }
 #card-sound:disabled { border-style: dashed; background: none; color: var(--ink-soft); box-shadow: none; opacity: .7; }
 #card-sound.playing { background: var(--accent); color: #FFF8EE; }
 /* little equaliser while a place's sound is looping */

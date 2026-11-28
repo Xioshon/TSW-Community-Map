@@ -14,7 +14,7 @@
     "地標",
     "動物",
     "特別",
-    "待改善"
+    "社區建議"
   ],
   "places": [
     {
@@ -107,6 +107,7 @@
       "lat": 22.4565,
       "lon": 113.9988,
       "sticker": "stickers/simple/two_dish_rice.webp",
+      "nudge": [-62, -6],
       "tags": [
         "美食",
         "人"
@@ -281,8 +282,8 @@
       "id": "elchk-youth-centre",
       "name": "信義會中心",
       "area": "天耀邨耀華樓地下",
-      "lat": 22.4522,
-      "lon": 114.0054,
+      "lat": 22.4521,
+      "lon": 114.0057,
       "sticker": "stickers/simple/elchk_youth_centre.webp",
       "tags": [
         "人"
@@ -293,15 +294,16 @@
     {
       "id": "tin-shui-rd-smoking",
       "name": "天瑞路吸煙位",
-      "area": "天瑞路路邊",
-      "lat": 22.4587,
-      "lon": 113.9978,
+      "area": "天瑞輕鐵站旁",
+      "lat": 22.4560,
+      "lon": 113.9992,
       "sticker": "stickers/simple/smoking_spot.webp",
+      "nudge": [48, 18],
       "tags": [
-        "待改善"
+        "社區建議"
       ],
       "stars": 0,
-      "improve": true,
+      "suggestion": true,
       "text": "我們看見不少人在天瑞路路邊吸煙，經過的行人難免吸到二手煙。因此希望能在附近增設吸煙區，讓行人經過時無需再忍受二手煙。"
     }
   ]

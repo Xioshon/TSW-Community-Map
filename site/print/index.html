@@ -42,10 +42,10 @@ body { font-family: "LXGW WenKai TC", "Kaiti TC", serif; color: var(--ink); -web
   background: var(--card); display: grid; place-items: center; font: 700 6mm var(--f, inherit); }
 .place .num { position: absolute; left: 5mm; top: -19mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--ink); color: var(--card);
   display: grid; place-items: center; font: 700 3.4mm/1 "LXGW WenKai TC", serif; border: .4mm solid var(--card); }
+.place .pin { position: absolute; width: 2.4mm; height: 2.4mm; translate: -50% -50%; border-radius: 50%; background: var(--red); border: .4mm solid var(--ink); z-index: 1; }
+.place .leader { position: absolute; left: 0; top: -.15mm; height: .3mm; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, var(--ink) 0 .8mm, transparent .8mm 1.4mm); }
 .place .lab { position: absolute; left: 0; top: .6mm; translate: -50% 0; background: var(--card); border: .3mm solid var(--ink); border-radius: .8mm;
   padding: .2mm 1.4mm; font-size: 3.2mm; white-space: nowrap; }
-.place.improve .q { border-color: var(--red); color: var(--red); }
-.place.improve .num { background: var(--red); }
 .compass { position: absolute; right: 6mm; top: 6mm; width: 14mm; text-align: center; font: 700 4mm/1 inherit; }
 .scale { position: absolute; left: 6mm; bottom: 6mm; font-size: 3mm; }
 .scale i { display: block; height: 1.4mm; border: .35mm solid var(--ink); border-top: 0; margin-top: .6mm; }
@@ -79,16 +79,13 @@ header { position: relative; height: 50mm; }
 .card .meta .stars { color: var(--accent); letter-spacing: .4mm; }
 .card .meta span.t { border: .3mm solid var(--ink); border-radius: 9mm; padding: 0 1.8mm; }
 .card .txt { margin: 2.4mm 0 0; font-size: 3.55mm; line-height: 1.62; text-align: justify; }
-.card.improve { border-color: var(--red); border-style: dashed; }
-.card.improve h3 b { background: var(--red); }
-.card.improve .meta span.t { border-color: var(--red); color: var(--red); }
 .prints { position: relative; }
 .prints figure { position: absolute; margin: 0; padding: 1.2mm 1.2mm 3.6mm; background: #FFFDF8; border: .3mm solid var(--ink); box-shadow: .6mm .9mm 0 rgba(59, 42, 32, .22); }
 .prints img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .prints figure:nth-child(1) { left: 0; top: 0; width: 46mm; height: 35mm; rotate: 2deg; z-index: 2; }
 .prints figure:nth-child(2) { left: 3mm; top: 38mm; width: 46mm; height: 35mm; rotate: -3deg; z-index: 1; }
 .prints .sticker { position: absolute; right: -2mm; bottom: -3mm; width: 22mm; height: 22mm; object-fit: contain; z-index: 3; filter: drop-shadow(.3mm .6mm .3mm rgba(59,42,32,.3)); }
-.pending { display: grid; place-items: center; height: 100%; border: .5mm dashed var(--soft); border-radius: 2mm; color: var(--soft); font-size: 3.4mm; text-align: center; padding: 3mm; }
+.prints .art { display: block; width: 100%; height: 100%; max-height: 72mm; object-fit: contain; filter: drop-shadow(.4mm .8mm .4mm rgba(59,42,32,.28)); } /* no photos yet: the sticker fills the slot */
 
 .foot { position: absolute; left: 0; bottom: 0; width: 266mm; height: 50mm; display: grid; grid-template-columns: 1fr 78mm; gap: 7mm; }
 .more { background: var(--card); border: .5mm solid var(--ink); border-radius: 2mm; padding: 3mm 4mm; }
@@ -126,7 +123,6 @@ header { position: relative; height: 50mm; }
         <div><span class="sw"><svg viewBox="0 0 40 10" width="10mm"><path d="M2 5H38" stroke="#D9732E" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/></svg></span>我哋嘅夜遊路線（約 <span id="km"></span> 公里）</div>
         <div><span class="sw"><span class="stop" style="position:static;translate:0;display:inline-block"></span></span>途中停低觀察嘅地方</div>
         <div><span class="sw"><b style="display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:#3B2A20;color:#FBF6EC;font-size:2.8mm">1</b></span>地點編號（對照右邊故事卡）</div>
-        <div><span class="sw"><b style="display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:#D9473A;color:#FBF6EC;font-size:2.8mm">!</b></span>待改善嘅地方</div>
         <p class="credit">貼紙由 AI（Gemini）按文字描述生成，並非真實寫照。相片由組員拍攝，途人面部已模糊處理。</p>
       </div>
     </div>
@@ -145,7 +141,7 @@ header { position: relative; height: 50mm; }
   // numbering: the places the team wrote about (and the two new ones) first, then everything else
   const featured = ["dragon-park", "tsw-park", "two-dish-rice", "smelly-river", "elchk-youth-centre", "tin-shui-rd-smoking"];
   const order = [...featured.map((id) => places.find((p) => p.id === id)).filter(Boolean), ...places.filter((p) => !featured.includes(p.id))];
-  const num = (p) => (p.improve ? "!" : order.indexOf(p) + 1);
+  const num = (p) => order.indexOf(p) + 1;
 
   // walk route + memo stops
   const over = $("over");
@@ -171,10 +167,16 @@ header { position: relative; height: 50mm; }
   // stickers
   order.forEach((p) => {
     const [px, py] = project(p.lat, p.lon), [x, y] = pct(px, py);
-    const d = el("div", "place" + (p.improve ? " improve" : ""));
+    const d = el("div", "place");
     d.style.left = x + "%"; d.style.top = y + "%";
-    d.innerHTML = (p.sticker ? `<img src="../${p.sticker}" alt="">` : `<span class="q">${p.improve ? "!" : "?"}</span>`)
+    d.innerHTML = (p.sticker ? `<img src="../${p.sticker}" alt="">` : `<span class="q">?</span>`)
       + `<span class="num">${num(p)}</span><span class="lab">${p.name}</span>`;
+    if (p.nudge) { // same nudge as the website, in sticker px (100 px ≈ 19 mm here); the pin stays on the real spot
+      const [nx, ny] = p.nudge.map((v) => v * .19), len = Math.hypot(nx, ny - 1.5);
+      d.querySelectorAll("img, .num").forEach((e) => (e.style.translate = `${nx}mm ${ny}mm`));
+      d.querySelector(".lab").style.translate = `calc(-50% + ${nx}mm) ${ny}mm`;
+      d.insertAdjacentHTML("afterbegin", `<span class="pin"></span><span class="leader" style="width:${len}mm;rotate:${Math.atan2(ny - 1.5, nx)}rad"></span>`);
+    }
     mapEl.append(d);
   });
 
@@ -186,15 +188,15 @@ header { position: relative; height: 50mm; }
   const cards = $("cards");
   order.slice(0, 6).forEach((p) => {
     const ph = (p.photos || []).slice(0, 2);
-    const c = el("article", "card" + (p.improve ? " improve" : ""));
-    const stars = p.improve ? "" : `<span class="stars">${"★".repeat(p.stars || 0)}${"☆".repeat(5 - (p.stars || 0))}</span>`;
+    const c = el("article", "card");
+    const stars = p.suggestion ? "" : `<span class="stars">${"★".repeat(p.stars || 0)}${"☆".repeat(5 - (p.stars || 0))}</span>`;
     const text = (p.text || "").replace(/（示範文字[^）]*）/g, "").trim() || "內容待組員補充。";
     c.innerHTML = `<div><h3><b>${num(p)}</b>${p.name}</h3><p class="area">${p.area || ""}</p>
       <p class="meta">${stars}${(p.tags || []).map((t) => `<span class="t">${t}</span>`).join("")}</p>
       <p class="txt">${text}</p></div>`;
     const right = el("div", "prints");
     if (ph.length) ph.forEach((f) => right.append(el("figure", null, `<img src="../${f.thumb}" alt="">`)));
-    else right.append(el("div", "pending", "相片待補充"));
+    else if (p.sticker) right.append(Object.assign(el("img", "art"), { src: "../" + p.sticker, alt: "" }));
     if (p.sticker && ph.length) right.append(Object.assign(el("img", "sticker"), { src: "../" + p.sticker, alt: "" }));
     c.append(right);
     cards.append(c);

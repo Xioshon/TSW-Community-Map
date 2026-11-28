@@ -229,6 +229,17 @@
     btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play("tick"); });
     m.append(Object.assign(document.createElement("span"), { className: "pin" }), btn,
       Object.assign(document.createElement("span"), { className: "label", textContent: p.name }));
+    // "nudge": [dx, dy] in sticker px moves the sticker and its name aside when two places
+    // sit almost on top of each other; the pin stays on the real spot, tied to it by a short line
+    if (p.nudge) {
+      const [nx, ny] = p.nudge;
+      m.classList.add("nudged");
+      m.style.setProperty("--nx", nx + "px"); m.style.setProperty("--ny", ny + "px");
+      const lead = Object.assign(document.createElement("span"), { className: "leader" });
+      lead.style.width = Math.hypot(nx, ny - 8) + "px";
+      lead.style.rotate = Math.atan2(ny - 8, nx) + "rad";
+      m.prepend(lead);
+    }
     markers.append(m);
     markerEls.set(p.id, m);
   });
@@ -784,8 +795,8 @@
     art.classList.toggle("pending", !p.sticker);
     $("card-title").textContent = p.name;
     $("card-area").textContent = p.area || "";
-    $("card-stars").textContent = p.improve ? "" : "★".repeat(p.stars || 0) + "☆".repeat(5 - (p.stars || 0));
-    $("card-stars").hidden = !!p.improve;
+    $("card-stars").textContent = p.suggestion ? "" : "★".repeat(p.stars || 0) + "☆".repeat(5 - (p.stars || 0));
+    $("card-stars").hidden = !!p.suggestion;
     $("card-tags").replaceChildren(...(p.tags || []).map((t) => Object.assign(document.createElement("li"), { textContent: t })));
     $("card-text").textContent = p.text || "";
     fillPhotos(p);
@@ -798,9 +809,10 @@
   const sndBtn = $("card-sound");
   function soundBtn2(p) {
     const has = !!(p && p.sound), m = ambience.mode;
+    sndBtn.hidden = !has; // places without an ambience simply have no sound button
     sndBtn.disabled = !has;
     sndBtn.classList.toggle("playing", has && (m === "loop" || m === "loading"));
-    sndBtn.innerHTML = !has ? icon("speaker") + " 聲效製作中"
+    sndBtn.innerHTML = !has ? ""
       : m === "loop" ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> 停止'
       : m === "loading" ? icon("speaker") + " 載入中…" : icon("speaker") + " 一直聽";
     sndBtn.setAttribute("aria-pressed", has && m === "loop");
