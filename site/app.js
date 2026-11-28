@@ -43,7 +43,7 @@
       img.addEventListener("error", () => res(), { once: true });
     }, { once: true });
   });
-  const getJSON = (u, fallback) => loader.track(fetch(u).then((r) => r.json()).catch(() => fallback));
+  const getJSON = (u, fallback) => loader.track(fetch(u, { cache: "no-cache" }).then((r) => r.json()) /* revalidate, so text and rating edits show at once */.catch(() => fallback));
 
   const [{ map, places, categories }, lines, walkData] = await Promise.all([
     getJSON("data/places.json"),

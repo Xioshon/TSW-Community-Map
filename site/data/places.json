@@ -80,7 +80,7 @@
         "地標",
         "人"
       ],
-      "stars": 4,
+      "stars": 5,
       "text": "此地規模宏大、裝飾華麗。大道沿途有噴水池、階梯與藝術雕塑，適合散步。燈光會隨中秋、萬聖節等不同節日變換氛圍。",
       "sound": "sounds/tsw-park.m4a",
       "photos": [
@@ -112,7 +112,7 @@
         "美食",
         "人"
       ],
-      "stars": 4,
+      "stars": 5,
       "text": "天瑞邨富人情味，街邊小店十點後仍活躍。周邊單車徑適合騎車散步。夜晚可見居民排隊買兩餸飯，沿途還能買小吃。",
       "sound": "sounds/two-dish-rice.m4a",
       "photos": [
@@ -143,7 +143,7 @@
         "地標",
         "人"
       ],
-      "stars": 3,
+      "stars": 5,
       "text": "這裡空間寬敞，非常適合一家人來放鬆身心。無論是散步、跑步、踩單車，還是帶寵物來走走，都能讓人放慢腳步，好好享受悠閒時光。",
       "sound": "sounds/smelly-river.m4a",
       "photos": [
@@ -188,7 +188,7 @@
       "tags": [
         "地標"
       ],
-      "stars": 4,
+      "stars": 5,
       "text": "出咗天水圍站行幾步就到，係香港唯一現存嘅古塔，屬於屏山文物徑嘅一部分。",
       "sound": "sounds/tsui-sing-lau.m4a"
     },
@@ -202,7 +202,7 @@
         "美食",
         "人"
       ],
-      "stars": 4,
+      "stars": 5,
       "text": "東華三院用社企方式營運嘅墟市，有成百個小檔，好多檔主都係區內街坊，賣衫、雜貨、小食都有。",
       "sticker": "stickers/simple/tin_sau_bazaar.webp",
       "sound": "sounds/tin-sau-bazaar.m4a"
@@ -217,7 +217,7 @@
         "美食",
         "人"
       ],
-      "stars": 4,
+      "stars": 5,
       "text": "全港買少見少嘅推車仔點心，天水圍就有一間！每朝六點半開始推車仔巡場，賣晒即止，點心全部人手整。",
       "sticker": "stickers/simple/dim_sum_cart.webp",
       "sound": "sounds/dim-sum-cart.m4a"
@@ -231,7 +231,7 @@
       "tags": [
         "動物"
       ],
-      "stars": 3,
+      "stars": 5,
       "text": "康文署嘅天業路休憩處寵物公園，有八百幾平方米，設寵物沖身處同狗廁所，24 小時開放，係區內少數可以畀狗狗放電嘅地方。",
       "sticker": "stickers/simple/dog_park.webp",
       "sound": "sounds/dog-park.m4a"
@@ -245,7 +245,7 @@
       "tags": [
         "特別"
       ],
-      "stars": 3,
+      "stars": 5,
       "text": "天水圍地勢平坦，單車徑四通八達。呢度係新界單車徑網絡嘅出入站之一，可以由天水圍一路踩去元朗甚至屯門。",
       "sticker": "stickers/simple/cycling_hub.webp",
       "sound": "sounds/cycling-hub.m4a"
@@ -259,7 +259,7 @@
       "tags": [
         "特別"
       ],
-      "stars": 3,
+      "stars": 5,
       "text": "估唔到吧？天水圍東邊有個射箭場，係香港射箭總會嘅場地，平日畀已註冊嘅射手練習，間中仲會舉行比賽。",
       "sticker": "stickers/simple/archery.webp",
       "sound": "sounds/archery.m4a"
@@ -273,7 +273,7 @@
       "tags": [
         "地標"
       ],
-      "stars": 3,
+      "stars": 5,
       "text": "天水圍起樓之前，呢一帶係魚塘、稻田同村落。新市鎮高樓旁邊，仲保留住呢間鄉村古廟，一新一舊就隔住條河。",
       "sticker": "stickers/simple/yeung_hau_temple.webp",
       "sound": "sounds/yeung-hau-temple.m4a"
