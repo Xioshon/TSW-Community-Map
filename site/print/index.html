@@ -77,7 +77,9 @@ header { position: relative; height: 50mm; }
 .card .area { margin: .6mm 0 0 9mm; font-size: 3.2mm; color: var(--soft); }
 .card .meta { margin: 1.4mm 0 0 9mm; font-size: 3.2mm; display: flex; gap: 1.6mm; align-items: center; }
 .card .meta .stars { color: var(--accent); letter-spacing: .4mm; }
-.card .meta span.t { border: .3mm solid var(--ink); border-radius: 9mm; padding: 0 1.8mm; }
+.card .meta span.t { border: .3mm solid var(--ink); border-radius: 9mm; padding: 0 1.8mm 0 1.2mm; display: inline-flex; align-items: center; gap: .6mm; }
+.ic { width: 3.8mm; height: 3.8mm; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible;
+  --ic-sun: #F6C453; --ic-red: #E06B55; --ic-cream: #FFF8EA; }
 .card .txt { margin: 2.4mm 0 0; font-size: 3.55mm; line-height: 1.62; text-align: justify; }
 .prints { position: relative; }
 .prints figure { position: absolute; margin: 0; padding: 1.2mm 1.2mm 3.6mm; background: #FFFDF8; border: .3mm solid var(--ink); box-shadow: .6mm .9mm 0 rgba(59, 42, 32, .22); }
@@ -100,6 +102,7 @@ header { position: relative; height: 50mm; }
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="i-c-all" viewBox="0 0 24 24"><path style="fill:var(--ic-cream)" d="M3.5 6.2l5.4-2 6.2 2 5.4-2v13.6l-5.4 2-6.2-2-5.4 2z"/><path d="M8.9 4.2v13.6M15.1 6.2v13.6"/></symbol><symbol id="i-c-food" viewBox="0 0 24 24"><path d="M13.4 9.6l6.2-5.8M15.8 10.2l4.8-4.4M7.4 8.4c-.9-1 .9-2 0-3.2M10.4 8.4c-.9-1 .9-2 0-3.2"/><path style="fill:var(--ic-red)" d="M3.6 11.4h16.8a8.4 7 0 0 1-16.8 0z"/><path d="M9.2 19.6h5.6"/></symbol><symbol id="i-c-people" viewBox="0 0 24 24"><circle cx="15.8" cy="7.4" r="2.6" style="fill:var(--ic-sun)"/><path style="fill:var(--ic-sun)" d="M11.2 18.6a4.6 4.6 0 0 1 9.2 0z"/><circle cx="8.8" cy="9" r="3" style="fill:var(--ic-cream)"/><path style="fill:var(--ic-cream)" d="M3.2 20.4a5.6 5.6 0 0 1 11.2 0z"/></symbol><symbol id="i-c-landmark" viewBox="0 0 24 24"><path style="fill:var(--ic-red)" d="M12 21.2s-6.4-6.1-6.4-11a6.4 6.4 0 0 1 12.8 0c0 4.9-6.4 11-6.4 11z"/><circle cx="12" cy="10.2" r="2.3" style="fill:var(--ic-cream)"/></symbol><symbol id="i-c-animal" viewBox="0 0 24 24"><path style="fill:var(--ic-cream)" d="M12 12.4c-3 0-5.4 3-5.4 5.1 0 1.5 1.2 2.3 2.6 2.1 1-.1 1.8-.6 2.8-.6s1.8.5 2.8.6c1.4.2 2.6-.6 2.6-2.1 0-2.1-2.4-5.1-5.4-5.1z"/><ellipse cx="5.8" cy="10.2" rx="1.6" ry="2.1" style="fill:var(--ic-cream)"/><ellipse cx="9.4" cy="6.4" rx="1.6" ry="2.1" style="fill:var(--ic-cream)"/><ellipse cx="14.6" cy="6.4" rx="1.6" ry="2.1" style="fill:var(--ic-cream)"/><ellipse cx="18.2" cy="10.2" rx="1.6" ry="2.1" style="fill:var(--ic-cream)"/></symbol><symbol id="i-c-special" viewBox="0 0 24 24"><path style="fill:var(--ic-sun)" d="M11 3.4l1.9 5.5 5.6 1.9-5.6 1.9L11 18.2l-1.9-5.5-5.6-1.9 5.6-1.9z"/><path style="fill:var(--ic-sun)" stroke-width="1.2" d="M18.4 14.8l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></symbol><symbol id="i-c-say" viewBox="0 0 24 24"><path style="fill:var(--ic-cream)" d="M6.6 4h10.8a2.4 2.4 0 0 1 2.4 2.4v7.4a2.4 2.4 0 0 1-2.4 2.4H11.2l-4.4 3.6v-3.6h-.2a2.4 2.4 0 0 1-2.4-2.4V6.4A2.4 2.4 0 0 1 6.6 4z"/><path stroke-width="2.4" d="M8.6 10.1h0M12 10.1h0M15.4 10.1h0"/></symbol></defs></svg>
 <div class="sheet" id="sheet">
   <div class="grain"></div>
   <section class="map" id="map">
@@ -134,6 +137,7 @@ header { position: relative; height: 50mm; }
   const SITE = "https://xioshon.github.io/TSW-Community-Map/";
   const [{ map, places }, walk] = await Promise.all([fetch("../data/places.json").then((r) => r.json()), fetch("../data/walk.json").then((r) => r.json())]);
   const $ = (id) => document.getElementById(id);
+  const CAT_ICON = { 美食: "c-food", 人: "c-people", 地標: "c-landmark", 動物: "c-animal", 特別: "c-special", 我們想說: "c-say" }; // same icons as the website
   const el = (tag, cls, html) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, html != null ? { innerHTML: html } : {});
   const project = (lat, lon) => [(lon - map.west) * map.kx * map.scale, (map.north - lat) * map.scale];
   const pct = (x, y) => [x / map.width * 100, y / map.height * 100];
@@ -192,7 +196,7 @@ header { position: relative; height: 50mm; }
     const stars = p.suggestion ? "" : `<span class="stars">${"★".repeat(p.stars || 0)}${"☆".repeat(5 - (p.stars || 0))}</span>`;
     const text = (p.text || "").replace(/（示範文字[^）]*）/g, "").trim() || "內容待組員補充。";
     c.innerHTML = `<div><h3><b>${num(p)}</b>${p.name}</h3><p class="area">${p.area || ""}</p>
-      <p class="meta">${stars}${(p.tags || []).map((t) => `<span class="t">${t}</span>`).join("")}</p>
+      <p class="meta">${stars}${(p.tags || []).map((t) => `<span class="t">${CAT_ICON[t] ? `<svg class="ic"><use href="#i-${CAT_ICON[t]}"/></svg>` : ""}${t}</span>`).join("")}</p>
       <p class="txt">${text}</p></div>`;
     const right = el("div", "prints");
     if (ph.length) ph.forEach((f) => right.append(el("figure", null, `<img src="../${f.thumb}" alt="">`)));

@@ -14,7 +14,7 @@
     "地標",
     "動物",
     "特別",
-    "社區建議"
+    "我們想說"
   ],
   "places": [
     {
@@ -300,7 +300,7 @@
       "sticker": "stickers/simple/smoking_spot.webp",
       "nudge": [48, 18],
       "tags": [
-        "社區建議"
+        "我們想說"
       ],
       "stars": 0,
       "suggestion": true,

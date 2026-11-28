@@ -218,7 +218,9 @@ button:focus-visible { outline: 2.5px dashed var(--accent); outline-offset: 3px;
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 6px;
 }
 #filters::-webkit-scrollbar { display: none; }
-#filters .chip { flex: none; }
+#filters .chip { flex: none; display: inline-flex; align-items: center; gap: 4px; padding-left: 9px; }
+#filters .chip .ic { width: 19px; height: 19px; }
+#filters .chip:hover .ic { animation: ic-wiggle .45s var(--spring); }
 #filters .chip[aria-pressed="true"] { background: var(--ink); color: var(--card); transform: rotate(-2deg) scale(1.06); }
 #filters .chip[aria-pressed="true"]:hover { transform: translateY(-3px) rotate(-3deg) scale(1.08); }
 #filters .chip.pop { animation: chip-pop .38s var(--spring); }
@@ -259,7 +261,8 @@ button:focus-visible { outline: 2.5px dashed var(--accent); outline-offset: 3px;
 #card-area { margin: 2px 0 0; color: var(--ink-soft); }
 #card-stars { margin: 6px 0 0; color: var(--accent); letter-spacing: .15em; font-size: 18px; }
 #card-tags { list-style: none; padding: 0; margin: 8px 0 0; display: flex; gap: 6px; justify-content: center; }
-#card-tags li { border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 10px; font-size: 14px; }
+#card-tags li { border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 10px 0 7px; font-size: 14px; display: inline-flex; align-items: center; gap: 3px; }
+#card-tags li .ic { width: 16px; height: 16px; }
 #card-text { text-align: left; line-height: 1.7; margin: 12px 0 14px; }
 .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card-actions > button:not(#card-sound) { width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; }

@@ -52,6 +52,9 @@
   ]);
   const $ = (id) => document.getElementById(id);
   const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  // one small hand-drawn icon per category (chips and card tags)
+  const CAT_ICON = { 全部: "c-all", 美食: "c-food", 人: "c-people", 地標: "c-landmark", 動物: "c-animal", 特別: "c-special", 我們想說: "c-say" };
+  const catIcon = (c) => (CAT_ICON[c] ? icon(CAT_ICON[c]) : "");
   const viewport = $("viewport"), stage = $("stage"), markers = $("markers");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Every place opens a story card; places still waiting for a sticker show a "製作中" frame.
@@ -261,7 +264,7 @@
   // ---------- filters ----------
   const filters = $("filters");
   ["全部", ...categories].forEach((c) => {
-    const b = Object.assign(document.createElement("button"), { className: "chip", textContent: c });
+    const b = Object.assign(document.createElement("button"), { className: "chip", innerHTML: catIcon(c) + `<span>${c}</span>` });
     b.setAttribute("aria-pressed", c === "全部");
     b.addEventListener("click", () => {
       play("soft");
@@ -797,7 +800,7 @@
     $("card-area").textContent = p.area || "";
     $("card-stars").textContent = p.suggestion ? "" : "★".repeat(p.stars || 0) + "☆".repeat(5 - (p.stars || 0));
     $("card-stars").hidden = !!p.suggestion;
-    $("card-tags").replaceChildren(...(p.tags || []).map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+    $("card-tags").replaceChildren(...(p.tags || []).map((t) => Object.assign(document.createElement("li"), { innerHTML: catIcon(t) + `<span>${t}</span>` })));
     $("card-text").textContent = p.text || "";
     fillPhotos(p);
     soundBtn2(p);
